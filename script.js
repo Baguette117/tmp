@@ -1,7 +1,7 @@
 const stores = {
-  Shopee: { mark: "S", className: "shopee", search: "https://shopee.sg/search?keyword=" },
-  Lazada: { mark: "L", className: "lazada", search: "https://www.lazada.sg/catalog/?q=" },
-  Amazon: { mark: "a", className: "amazon", search: "https://www.amazon.sg/s?k=" }
+  Shopee: { mark: "S", className: "shopee", trust: 96, search: "https://shopee.sg/search?keyword=" },
+  Lazada: { mark: "L", className: "lazada", trust: 94, search: "https://www.lazada.sg/catalog/?q=" },
+  Amazon: { mark: "a", className: "amazon", trust: 98, search: "https://www.amazon.sg/s?k=" }
 };
 
 const products = [
@@ -94,7 +94,7 @@ function productCard(product) {
   const offerRows = offers.map((offer, index) => {
     const store = stores[offer.store];
     return `<div class="offer-row${index === 0 ? " lowest" : ""}">
-      <span class="offer-store"><span class="store-mini ${store.className}">${store.mark}</span>${offer.store}${index === 0 ? " · best price" : ""}</span>
+      <span class="offer-store"><span class="store-mini ${store.className}">${store.mark}</span><span class="store-labels"><span class="offer-store-name">${offer.store}${index === 0 ? " · best price" : ""}</span><span class="trust-score" title="Fictional demo trustworthiness rating">Trust ${store.trust}/100</span></span></span>
       <span class="offer-price">${formatPrice(offer.price)}</span>
     </div>`;
   }).join("");

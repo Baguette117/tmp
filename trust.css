@@ -1,0 +1,10 @@
+.offer-row{min-height:39px}
+.offer-store{align-items:flex-start}
+.store-labels{display:flex;flex-direction:column;gap:2px;min-width:0}
+.offer-store-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trust-score{font-size:8px;line-height:1.2;color:#63816b;white-space:nowrap}
+.offer-row.lowest .trust-score{color:#63816b}
+@media(max-width:620px){
+  .offer-row{min-height:36px}
+  .trust-score{font-size:7px}
+}
