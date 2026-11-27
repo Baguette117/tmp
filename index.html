@@ -3,136 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f4efe6">
-  <title>Vela — Modern Living</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Compare everyday finds across popular online stores in one place.">
+  <title>Vouch — e-commerce reimagined</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="announcement">Complimentary shipping on orders over $150 <button aria-label="Close announcement" id="closeAnnouncement">×</button></div>
-
-  <header class="header">
-    <a class="brand" href="#" aria-label="Vela home">VELA</a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#shop">Shop</a>
-      <a href="#collections">Collections</a>
-      <a href="#story">Our story</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-button search-button" aria-label="Search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-      </button>
-      <button class="icon-button account-button" aria-label="Account">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20c.6-4 3-6 6.5-6s5.9 2 6.5 6"/></svg>
-      </button>
-      <button class="cart-button" aria-label="Shopping bag">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
-        <span id="cartCount">0</span>
-      </button>
-      <button class="menu-button" aria-label="Open menu"><span></span><span></span></button>
+  <div class="demo-banner"><span class="demo-dot"></span> Demo marketplace — all products, prices and ratings are fictional.</div>
+  <header class="site-header">
+    <div class="header-main">
+      <a class="brand" href="#" aria-label="Vouch home"><span class="brand-mark">V</span>Vouch</a>
+      <form class="search-form" id="searchForm" role="search">
+        <label class="sr-only" for="searchInput">Search products</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+        <input id="searchInput" type="search" placeholder="Search products, brands and more" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+      <button class="saved-button" id="savedButton" aria-label="Show saved items"><span aria-hidden="true">♡</span><span class="saved-label">Saved</span><b id="savedCount">0</b></button>
     </div>
+    <nav class="store-nav" aria-label="Browse by store">
+      <a class="store-nav-link active" href="#products" data-store="all">All stores</a>
+      <a class="store-nav-link" href="#products" data-store="Shopee"><span class="store-mini shopee">S</span>Shopee</a>
+      <a class="store-nav-link" href="#products" data-store="Lazada"><span class="store-mini lazada">L</span>Lazada</a>
+      <a class="store-nav-link" href="#products" data-store="Amazon"><span class="store-mini amazon">a</span>Amazon</a>
+      <span class="nav-note">One search. More ways to shop.</span>
+    </nav>
   </header>
 
   <main>
-    <section class="hero" id="collections">
-      <div class="hero-image" role="img" aria-label="Minimal cream chair in a warm modern interior"></div>
-      <div class="hero-content">
-        <p class="eyebrow">The spring edit</p>
-        <h1>Objects for<br><em>slower living.</em></h1>
-        <p class="hero-copy">Thoughtfully made pieces for everyday rituals and beautiful spaces.</p>
-        <a class="primary-button" href="#shop">Explore the collection <span>→</span></a>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">e-commerce reimagined</p>
+        <h1>Find your next <span>favourite.</span></h1>
+        <p class="intro-copy">A simpler way to discover and compare products from stores you already know.</p>
+      </div>
+      <div class="trust-note"><span class="trust-icon">↗</span><span><strong>Shop with choice</strong><small>Compare offers, then visit the store</small></span></div>
+    </section>
+
+    <section class="category-section" aria-label="Popular categories">
+      <div class="category-heading"><h2>Browse categories</h2><span>Find a little inspiration</span></div>
+      <div class="category-list" id="categoryList">
+        <button class="category-chip active" data-category="All"><span class="category-icon">✳</span>All finds</button>
+        <button class="category-chip" data-category="Home"><span class="category-icon">⌂</span>Home</button>
+        <button class="category-chip" data-category="Tech"><span class="category-icon">▣</span>Tech</button>
+        <button class="category-chip" data-category="Beauty"><span class="category-icon">✿</span>Beauty</button>
+        <button class="category-chip" data-category="Lifestyle"><span class="category-icon">◌</span>Lifestyle</button>
+        <button class="category-chip" data-category="Kitchen"><span class="category-icon">♨</span>Kitchen</button>
       </div>
     </section>
 
-    <section class="category-strip" aria-label="Shop categories">
-      <a href="#shop"><span>01</span> Furniture</a>
-      <a href="#shop"><span>02</span> Lighting</a>
-      <a href="#shop"><span>03</span> Objects</a>
-      <a href="#shop"><span>04</span> Textiles</a>
-    </section>
-
-    <section class="products-section" id="shop">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Curated essentials</p>
-          <h2>New arrivals</h2>
+    <section class="marketplace" id="products">
+      <aside class="filter-panel">
+        <div class="filter-title"><h2>Refine your finds</h2><button id="clearFilters">Clear</button></div>
+        <div class="filter-group">
+          <h3>Shop at</h3>
+          <label><input type="checkbox" name="retailer" value="Shopee" checked><span class="checkbox"></span><span class="store-mini shopee">S</span>Shopee</label>
+          <label><input type="checkbox" name="retailer" value="Lazada" checked><span class="checkbox"></span><span class="store-mini lazada">L</span>Lazada</label>
+          <label><input type="checkbox" name="retailer" value="Amazon" checked><span class="checkbox"></span><span class="store-mini amazon">a</span>Amazon</label>
         </div>
-        <div class="carousel-controls">
-          <button id="prevProducts" aria-label="Previous products">←</button>
-          <button id="nextProducts" aria-label="Next products">→</button>
+        <div class="filter-group price-filter">
+          <h3>Price range</h3>
+          <div class="price-inputs"><label><span class="sr-only">Minimum price</span><span>$</span><input id="minPrice" type="number" min="0" placeholder="Min"></label><span class="price-dash">–</span><label><span class="sr-only">Maximum price</span><span>$</span><input id="maxPrice" type="number" min="0" placeholder="Max"></label></div>
+          <button class="apply-price" id="applyPrice">Apply range</button>
         </div>
-      </div>
+        <div class="sidebar-note"><span>ⓘ</span> Offers are examples for this demo. Final prices and availability may differ.</div>
+      </aside>
 
-      <div class="product-grid" id="productGrid">
-        <article class="product-card" data-name="Contour Lounge Chair">
-          <div class="product-image">
-            <span class="badge">New</span>
-            <button class="wishlist" aria-label="Add Contour Lounge Chair to wishlist">♡</button>
-            <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=900&q=85" alt="Cream upholstered lounge chair">
-            <button class="quick-add" data-price="680">Quick add</button>
-          </div>
-          <div class="product-info"><div><h3>Contour Lounge Chair</h3><p>Natural bouclé</p></div><strong>$680</strong></div>
-        </article>
-
-        <article class="product-card" data-name="Mori Table Lamp">
-          <div class="product-image">
-            <button class="wishlist" aria-label="Add Mori Table Lamp to wishlist">♡</button>
-            <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85" alt="Modern warm table lamp">
-            <button class="quick-add" data-price="195">Quick add</button>
-          </div>
-          <div class="product-info"><div><h3>Mori Table Lamp</h3><p>Travertine</p></div><strong>$195</strong></div>
-        </article>
-
-        <article class="product-card" data-name="Sora Ceramic Vase">
-          <div class="product-image">
-            <button class="wishlist" aria-label="Add Sora Ceramic Vase to wishlist">♡</button>
-            <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=900&q=85" alt="Neutral ceramic vase and calm interior">
-            <button class="quick-add" data-price="128">Quick add</button>
-          </div>
-          <div class="product-info"><div><h3>Sora Ceramic Vase</h3><p>Chalk</p></div><strong>$128</strong></div>
-        </article>
-
-        <article class="product-card" data-name="Linea Side Table">
-          <div class="product-image">
-            <button class="wishlist" aria-label="Add Linea Side Table to wishlist">♡</button>
-            <img src="https://images.unsplash.com/photo-1532372320572-cda25653a26d?auto=format&fit=crop&w=900&q=85" alt="Minimal wooden side table">
-            <button class="quick-add" data-price="320">Quick add</button>
-          </div>
-          <div class="product-info"><div><h3>Linea Side Table</h3><p>White oak</p></div><strong>$320</strong></div>
-        </article>
+      <div class="results">
+        <div class="results-heading">
+          <div><p class="eyebrow">A few things we like</p><h2>Popular right now</h2><p class="result-count" id="resultCount" aria-live="polite"></p></div>
+          <label class="sort-control"><span>Sort by</span><select id="sortSelect"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></label>
+        </div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>No finds this time</h3><p>Try another search or clear a filter to see more.</p><button id="resetEmpty">Show all finds</button></div>
+        <p class="results-footnote">Sample listings for a visual demo. Vouch does not process orders or verify live offers.</p>
       </div>
     </section>
 
-    <section class="story" id="story">
-      <div class="story-image" role="img" aria-label="Artisan arranging objects in a calm studio"></div>
-      <div class="story-content">
-        <p class="eyebrow">Made with intention</p>
-        <h2>Considered design.<br><em>Honest materials.</em></h2>
-        <p>We collaborate with independent makers who share our belief in creating fewer, better things. Each piece is designed to bring calm, comfort and quiet character to your home.</p>
-        <a class="text-link" href="#">Discover our story <span>→</span></a>
-      </div>
-    </section>
-
-    <section class="newsletter">
-      <div><p class="eyebrow">Stay inspired</p><h2>Notes from Vela</h2></div>
-      <form id="newsletterForm"><label class="sr-only" for="email">Email address</label><input id="email" type="email" placeholder="Email address" required><button type="submit" aria-label="Subscribe">→</button></form>
-    </section>
+    <section class="bottom-cta"><div class="cta-spark">✳</div><div><h2>More choice, less searching.</h2><p>Compare a few stores and pick the one that works for you.</p></div><a href="#products">Explore all finds <span>→</span></a></section>
   </main>
 
-  <footer>
-    <a class="brand footer-brand" href="#">VELA</a>
-    <p>Objects for thoughtful homes.</p>
-    <div class="footer-links"><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">Journal</a></div>
-  </footer>
-
-  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
-    <button id="closeSearch" aria-label="Close search">×</button>
-    <form><label for="searchInput">What are you looking for?</label><input id="searchInput" type="search" placeholder="Search Vela"><button type="submit">Search</button></form>
-  </div>
-
-  <div class="toast" id="toast" role="status">Added to your bag</div>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">V</span>Vouch</a><p>e-commerce reimagined</p><span>© 2026 Vouch · Mock marketplace</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
 </html>
